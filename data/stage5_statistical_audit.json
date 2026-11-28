@@ -1,0 +1,119 @@
+{
+  "national_ols": {
+    "slope_ha_per_yr": 553.88,
+    "intercept": -1101085.01,
+    "r_value": 0.535,
+    "r_squared": 0.2862,
+    "p_value": 0.111,
+    "std_err": 309.23
+  },
+  "correlations": {
+    "pearson_ndvi_vs_loss": {
+      "r": -0.4278,
+      "p": 1.422e-54
+    },
+    "spearman_frp_vs_loss": {
+      "rho": 0.3746,
+      "p": 2.77e-41
+    },
+    "pearson_lst_vs_risk": {
+      "r": 0.4683,
+      "p": 1.902e-66
+    }
+  },
+  "anova": {
+    "seasonal_loss_f": 125.31,
+    "seasonal_loss_p": 1.406e-70,
+    "divisional_loss_f": 89.08,
+    "divisional_loss_p": 4.989e-52
+  },
+  "accessibility_audit": {
+    "wcag_yellow_on_white": 1.53,
+    "wcag_dark_on_white": 17.74,
+    "wcag_critical_on_white": 8.73,
+    "cvd_biased_min_adj_dist": 12.03,
+    "cvd_audited_min_adj_dist": 126.34
+  },
+  "reserve_regressions": [
+    {
+      "reserve_name": "Kassalong Reserve Forest",
+      "division": "Chattogram",
+      "slope_ha_per_yr": 190.2,
+      "r_squared": 0.3413,
+      "p_value": 0.0761,
+      "total_loss_10yr_ha": 60400.4
+    },
+    {
+      "reserve_name": "Pablakhali Wildlife Sanctuary",
+      "division": "Chattogram",
+      "slope_ha_per_yr": 108.22,
+      "r_squared": 0.225,
+      "p_value": 0.166,
+      "total_loss_10yr_ha": 35151.85
+    },
+    {
+      "reserve_name": "Sangu Wildlife Sanctuary",
+      "division": "Chattogram",
+      "slope_ha_per_yr": 64.53,
+      "r_squared": 0.3535,
+      "p_value": 0.0698,
+      "total_loss_10yr_ha": 20278.64
+    },
+    {
+      "reserve_name": "Teknaf Wildlife Sanctuary",
+      "division": "Chattogram",
+      "slope_ha_per_yr": 64.4,
+      "r_squared": 0.2455,
+      "p_value": 0.1453,
+      "total_loss_10yr_ha": 19461.71
+    },
+    {
+      "reserve_name": "Kaptai National Park",
+      "division": "Chattogram",
+      "slope_ha_per_yr": 51.64,
+      "r_squared": 0.2293,
+      "p_value": 0.1615,
+      "total_loss_10yr_ha": 16495.46
+    },
+    {
+      "reserve_name": "Chunati Wildlife Sanctuary",
+      "division": "Chattogram",
+      "slope_ha_per_yr": 43.76,
+      "r_squared": 0.2356,
+      "p_value": 0.155,
+      "total_loss_10yr_ha": 14113.65
+    },
+    {
+      "reserve_name": "Rema-Kalenga Wildlife Sanctuary",
+      "division": "Sylhet",
+      "slope_ha_per_yr": 9.25,
+      "r_squared": 0.2537,
+      "p_value": 0.1378,
+      "total_loss_10yr_ha": 2748.41
+    },
+    {
+      "reserve_name": "Sundarbans East (Chandpai)",
+      "division": "Khulna",
+      "slope_ha_per_yr": 9.15,
+      "r_squared": 0.1069,
+      "p_value": 0.3564,
+      "total_loss_10yr_ha": 5418.85
+    },
+    {
+      "reserve_name": "Lawachara National Park",
+      "division": "Sylhet",
+      "slope_ha_per_yr": 7.74,
+      "r_squared": 0.2727,
+      "p_value": 0.1215,
+      "total_loss_10yr_ha": 2654.99
+    },
+    {
+      "reserve_name": "Madhupur National Park",
+      "division": "Dhaka/Mymensingh",
+      "slope_ha_per_yr": 4.99,
+      "r_squared": 0.0553,
+      "p_value": 0.5131,
+      "total_loss_10yr_ha": 3635.0
+    }
+  ]
+}

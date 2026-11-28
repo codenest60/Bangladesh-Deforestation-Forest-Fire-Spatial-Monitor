@@ -1,0 +1,18 @@
+# Python environments & caches
+.venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# macOS clutter
+.DS_Store
+
+# LaTeX intermediate artifacts (keep main.tex and compiled PDF)
+*.aux
+*.log
+*.out
+*.toc
+*.xdv
+*.fls
+*.fdb_latexmk
+*.synctex.gz

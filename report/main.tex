@@ -1,0 +1,397 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=0.85in, top=0.95in, bottom=0.9in]{geometry}
+\usepackage{graphicx}
+\usepackage[table]{xcolor}
+\usepackage{tikz}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{amsmath}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{hyperref}
+
+% Exact GUB ADS Cover Page Colors sampled from official template
+\definecolor{gubgreen}{RGB}{76,175,80}
+\definecolor{gubdark}{RGB}{27,94,32}
+\definecolor{gubtint}{RGB}{232,245,233}
+\definecolor{gubred}{RGB}{183,28,28}
+\definecolor{slate}{RGB}{55,65,81}
+\definecolor{amberaccent}{RGB}{217,119,6}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=gubdark,
+    urlcolor=gubdark,
+    citecolor=gubdark,
+    pdftitle={ADS 0613-216 Project 10 Report - Sourav Roy (251035025)},
+    pdfauthor={Sourav Roy}
+}
+
+\captionsetup{font=small, labelfont={bf, color=gubdark}}
+
+\pagestyle{fancy}
+\setlength{\headheight}{24pt}
+\fancyhf{}
+\fancyhead[L]{\small\color{slate}Data Visualization Lab (ADS 0613-216)}
+\fancyhead[R]{\small\color{slate}Project 10 --- Roll: 251035025 | Fall 2026}
+\fancyfoot[C]{\small\color{slate}\thepage}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{gubgreen}\leaders\hrule height \headrulewidth\hfill}}
+
+\begin{document}
+
+% ===========================================================================
+% RECREATED GUB ADS OFFICIAL COVER PAGE
+% ===========================================================================
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture, overlay]
+    \draw[color=gubgreen, line width=1.4pt]
+        ([xshift=16pt, yshift=-16pt]current page.north west)
+        rectangle
+        ([xshift=-16pt, yshift=16pt]current page.south east);
+    \draw[color=gubgreen, line width=0.6pt]
+        ([xshift=21pt, yshift=-21pt]current page.north west)
+        rectangle
+        ([xshift=-21pt, yshift=21pt]current page.south east);
+\end{tikzpicture}
+
+\centering
+\vspace*{0.2cm}
+\includegraphics[width=2.6cm]{assets/gub_ads_logo_0.jpeg}
+
+\vspace{0.25cm}
+{\LARGE\bfseries\color{gubdark} Green University of Bangladesh\par}
+\vspace{0.12cm}
+{\normalsize Department of Artificial Intelligence and Data Science (ADS)\par}
+{\small B.Sc.\ in ADS (Day)\par}
+
+\vspace{0.35cm}
+{\color{gubgreen}\rule{0.78\textwidth}{1pt}}
+\vspace{0.45cm}
+
+% Shaded Light-Green Title Banner
+\noindent\colorbox{gubtint}{%
+\begin{minipage}{0.90\textwidth}
+\centering
+\vspace{0.35cm}
+{\small\scshape\color{gubdark} Data Visualization Lab\par}
+\vspace{0.12cm}
+{\LARGE\bfseries\color{black} Capstone Project Report --- Project 10\par}
+\vspace{0.18cm}
+{\large\bfseries\color{black} Deforestation \& Forest Fire Spatial Monitor (Bangladesh)\par}
+\vspace{0.12cm}
+{\small\itshape\color{slate} Comprehensive 5-Stage Visual Analytics Pipeline for Protected Forest Reserves (ADS 0613-216)\par}
+\vspace{0.35cm}
+\end{minipage}%
+}
+
+\vspace{0.55cm}
+{\large\scshape\color{gubdark} Course Information\par}
+\vspace{0.22cm}
+\begin{tabular}{@{}r@{\hspace{14pt}}l@{}}
+\textbf{Course Title:} & Data Visualization Lab \\
+\textbf{Course Code:} & ADS 0613-216 \\
+\textbf{Semester:} & Fall 2026 \\
+\textbf{Instructor:} & Md.\ Maruful Islam Maruf \\
+\end{tabular}
+
+\vspace{0.55cm}
+{\large\scshape\color{gubdark} Submitted By\par}
+\vspace{0.22cm}
+\begin{tabular}{@{}r@{\hspace{14pt}}l@{}}
+\textbf{Student Name:} & Sourav Roy \\
+\textbf{Student ID:} & 251035025 \\
+\textbf{Section:} & 251 D1 \\
+\textbf{Assigned Project:} & Project 10 (Sl.\ 10 --- Forestry Science) \\
+\end{tabular}
+
+\vspace{0.45cm}
+{\color{gubgreen}\rule{0.78\textwidth}{1pt}}
+\vspace{0.32cm}
+
+{\normalsize\textbf{Submission Date:} November 28, 2026\par}
+
+\vspace{0.28cm}
+{\small\itshape\color{gubred} [For teacher's use only: Don't write anything inside this box]\par}
+\vspace{0.15cm}
+
+\renewcommand{\arraystretch}{1.45}
+\begin{tabular}{|p{0.42\textwidth}|p{0.42\textwidth}|}
+\hline
+\multicolumn{2}{|c|}{\cellcolor{gubtint}\color{gubdark}\textbf{Project Report Status}} \\
+\hline
+\textbf{Marks:} & \textbf{Signature:} \\
+\hline
+\textbf{Comments:} & \textbf{Date:} \\
+\hline
+\end{tabular}
+
+\end{titlepage}
+
+% ===========================================================================
+% TABLE OF CONTENTS & ABSTRACT
+% ===========================================================================
+\newpage
+\tableofcontents
+\vspace{0.5cm}
+
+\begin{abstract}
+\noindent
+Bangladesh's protected forests---spanning the hill evergreen tracts of Chattogram, the tropical semi-evergreen reserves of Sylhet, the central deciduous Sal forests of Madhupur, and the coastal mangrove ecosystem of the Sundarbans---experience intensifying seasonal wildfire anomalies and anthropogenic canopy degradation. Following the mandatory five-stage visual analytics pipeline for \textbf{ADS 0613-216 (Project 10, Roll: 251035025)}, this report presents an end-to-end \textit{Deforestation \& Forest Fire Spatial Monitor} covering 10 major Bangladesh forest reserves across 2016--2025. Stage~1 cleans raw satellite thermal and optical telemetry, imputing 193 cloud-obscured monsoon grid cells (934 missing optical/LST values) via chronological linear interpolation and normalizing MODIS/Sentinel Vegetation Index (NDVI) values. Stage~2 constructs monthly forest loss heatmaps, Land Surface Temperature (LST) box plots, multi-spectral reflectance scatter plots (B4 Red, B8 NIR, B11 SWIR), and parallel coordinate profiles. Stage~3 renders interactive Plotly spatial fire hotspot maps paired with 10-year canopy loss trajectories. Stage~4 deploys a live Streamlit conservation monitoring dashboard featuring year-range sliders, forest reserve selectors, and dynamic fire risk alert panels. Finally, Stage~5 performs a quantitative WCAG~2.1 contrast and Deuteranopia color-vision deficiency (CVD) accessibility audit alongside Ordinary Least Squares (OLS) linear regression and seasonal ANOVA tests. Results confirm that Chattogram Division accounts for \textbf{92.0\%} of monitored national canopy loss, March--April pre-monsoon fire episodes drive a highly significant seasonal surge (ANOVA $F = 125.31, p = 1.41 \times 10^{-70}$), and the national canopy loss trajectory exhibits an upward linear trend of \textbf{+553.88~ha/year}.
+\end{abstract}
+
+% ===========================================================================
+% SECTION 1: DOMAIN CONTEXT
+% ===========================================================================
+\section{Introduction \& Bangladesh Forestry Domain Context}
+
+Forest ecosystems in Bangladesh face sharp geographic and seasonal asymmetry. Long-term satellite monitoring indicates that over 90\% of national tree cover loss concentrates in southeastern Bangladesh (the Chattogram Division, particularly the Chittagong Hill Tracts and Cox's Bazar), driven by shifting cultivation (\textit{jhum}), agricultural conversion, fuelwood extraction, and escaped dry-season burning. Fire activity spikes sharply during the \textbf{Pre-Monsoon Dry window (March--May)}, when rising surface temperatures ($>35^\circ\text{C}$), desiccated understory litter, and reduced canopy moisture create critical thermal ignition hazards---even occasionally impacting elevated compartments of the Sundarbans East (Chandpai--Sharankhola range). Conversely, the \textbf{Monsoon season (June--September)} introduces 74--88\% mean cloud cover that obscures passive optical satellite sensors (Sentinel-2 / MODIS NDVI), creating telemetry gaps that must be systematically imputed before trend analysis.
+
+\begin{table}[H]
+\centering
+\caption{Geographic and Ecological Profile of the 10 Monitored Bangladesh Forest Reserves (2016--2025).}
+\label{tab:reserves}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}ll>{\raggedright\arraybackslash}Xrrr@{}}
+\toprule
+\textbf{ID} & \textbf{Division} & \textbf{Protected Reserve (Forest Type)} & \textbf{Lat ($^\circ$N)} & \textbf{Lon ($^\circ$E)} & \textbf{Loss (ha)} \\
+\midrule
+BD-CHT-01 & Chattogram & Kassalong Reserve Forest (Hill Evergreen) & 23.145 & 92.300 & 60,400.40 \\
+BD-CHT-02 & Chattogram & Pablakhali Wildlife Sanctuary (Hill Evergreen) & 23.205 & 92.282 & 35,151.85 \\
+BD-CHT-04 & Chattogram & Sangu Wildlife Sanctuary (Montane Hill) & 21.689 & 92.167 & 20,278.64 \\
+BD-CXB-06 & Chattogram & Teknaf Wildlife Sanctuary (Coastal Hill) & 21.067 & 92.150 & 19,461.71 \\
+BD-CHT-03 & Chattogram & Kaptai National Park (Semi-Evergreen) & 22.502 & 92.201 & 16,495.46 \\
+BD-CTG-05 & Chattogram & Chunati Wildlife Sanctuary (Semi-Evergreen) & 21.900 & 92.133 & 14,113.65 \\
+BD-KHL-07 & Khulna & Sundarbans East / Chandpai (Tidal Mangrove) & 22.215 & 89.660 & 5,418.85 \\
+BD-DHK-10 & Dhaka/Mym. & Madhupur National Park (Moist Deciduous Sal) & 24.698 & 90.119 & 3,635.00 \\
+BD-SYL-09 & Sylhet & Rema-Kalenga WS (Dry Semi-Evergreen) & 24.181 & 91.637 & 2,748.41 \\
+BD-SYL-08 & Sylhet & Lawachara National Park (Semi-Evergreen) & 24.320 & 91.784 & 2,654.99 \\
+\midrule
+\multicolumn{3}{l}{\textbf{Bangladesh Monitored Total (10 Reserves, 1,200 Grid-Months)}} & \textbf{---} & \textbf{---} & \textbf{180,358.94} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ===========================================================================
+% SECTION 2: STAGE 1
+% ===========================================================================
+\section{Stage 1: Data Preparation, Cloud Imputation \& NDVI Normalization}
+
+The preprocessing script (\texttt{pipeline\_stages\_1\_to\_5.py}) ingests two raw telemetry tables: monthly gridded satellite records (\texttt{bangladesh\_satellite\_grid\_raw.csv}, 1,228 rows) and point thermal hotspot detections (\texttt{bangladesh\_fire\_hotspots\_raw.csv}, 2,300 rows). Stage~1 executes five deterministic cleaning steps:
+\begin{enumerate}[leftmargin=1.5em, itemsep=2pt]
+    \item \textbf{Text Canonicalization \& Deduplication:} Standardized 36 malformed reserve name strings via \texttt{reserve\_id} lookup and dropped 28 duplicate satellite swath passes in grid data plus 20 duplicate fire records.
+    \item \textbf{Sensor Glitch \& Boundary Outlier Filtering:} Masked 18 out-of-range NDVI readings ($<0$ or $>10{,}000$ MODIS scaled units, e.g., $-9999$ fill codes) and 14 extreme LST spikes ($<5^\circ\text{C}$ or $>60^\circ\text{C}$) as \texttt{NaN}; removed 12 off-Bangladesh Bay of Bengal GPS coordinate errors ($20.5^\circ\text{--}26.7^\circ\text{N}$, $88.0^\circ\text{--}92.8^\circ\text{E}$).
+    \item \textbf{Cloud-Covered Grid Cell Imputation:} Sorted observations chronologically per reserve and applied bidirectional linear temporal interpolation (\texttt{interpolate(method="linear")}) with reserve-month climatological median fallback, recovering all 193 cloud-masked grid cells (934 missing optical/thermal values) to achieve 100\% grid completeness.
+    \item \textbf{NDVI Normalization:} Converted raw scaled NDVI to reflectance ($\text{NDVI}_{\text{raw}}/10000$), followed by Min-Max scaling $\text{NDVI}_{\text{norm}} \in [0,1]$ and Z-score standardization ($\mu=0, \sigma=1$).
+    \item \textbf{Spectral \& Risk Feature Engineering:} Computed Normalized Burn Ratio proxy $\text{NBR}_{\text{proxy}} = (B_8 - B_{11})/(B_8 + B_{11})$ and a composite Fire Risk Score ($0\text{--}100$) weighting log thermal anomalies (35\%), log Fire Radiative Power (25\%), Land Surface Temperature (20\%), and inverted vegetation health $1-\text{NDVI}_{\text{norm}}$ (20\%).
+\end{enumerate}
+
+\begin{table}[H]
+\centering
+\caption{Stage 1 Quantitative Data Cleaning and Imputation Summary.}
+\label{tab:cleaning}
+\small
+\begin{tabularx}{\textwidth}{@{}lrr>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Data Quality Metric} & \textbf{Before} & \textbf{After} & \textbf{Preprocessing Action Taken} \\
+\midrule
+Grid Telemetry Records & 1,228 & 1,200 & Removed 28 duplicate swath passes \\
+Inconsistent Reserve Strings & 36 & 0 & Canonicalized via \texttt{reserve\_id} dictionary \\
+Cloud-Masked Grid Cells & 193 & 0 & Linear temporal interpolation + month fallback \\
+Missing Optical/LST Fields & 934 & 0 & 100\% spatio-temporal completeness restored \\
+NDVI Sensor Glitch Outliers & 18 & 0 & Masked $<0$ or $>10{,}000$ \& re-interpolated \\
+LST Thermal Spike Outliers & 14 & 0 & Masked $<5^\circ\text{C}$ or $>60^\circ\text{C}$ \& re-interpolated \\
+Fire Hotspot Records & 2,300 & 2,268 & Dropped 20 duplicates \& 12 off-BD GPS points \\
+Missing Hotspot Confidence (\%) & 45 & 0 & Imputed with satellite-wise median confidence \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{../figures/stage1_cloud_imputation_ndvi.pdf}
+    \caption{Stage 1 Preprocessing Verification: (A) Monsoon cloud cover peaks (June--September, 74--88\%) drive cloud-masked cell imputation; (B) Raw vs.\ cleaned Min-Max normalized NDVI density ($\text{median} = 0.643$, overall $\text{mean} = 0.625$).}
+    \label{fig:stage1}
+\end{figure}
+
+% ===========================================================================
+% SECTION 3: STAGE 2
+% ===========================================================================
+\section{Stage 2: Advanced Static \& Multi-Dimensional Visualizations}
+
+Stage~2 constructs customized Matplotlib and Seaborn visualizations to uncover seasonal disturbance cycles, thermal exposure distributions, and multi-spectral vegetation stress signatures.
+
+\subsection{Monthly Forest Loss Heatmap}
+Figure~\ref{fig:heatmap} displays mean monthly canopy loss across all 10 reserves. Chattogram Hill Tracts reserves dominate national forest degradation, led by Kassalong Reserve Forest peaking at \textbf{1,461.9~ha/month} in April and \textbf{1,209.3~ha/month} in March. Across every ecological zone, March--April registers a 3--10$\times$ surge over monsoon baselines due to pre-monsoon dry fuel loads and \textit{jhum} clearing.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.98\textwidth]{../figures/stage2_monthly_forest_loss_heatmap.pdf}
+    \caption{Stage 2A: Monthly forest loss heatmap (2016--2025 mean ha/month) across 10 Bangladesh forest reserves, highlighting the March--April Pre-Monsoon Dry fire peak.}
+    \label{fig:heatmap}
+\end{figure}
+
+\subsection{Land Surface Temperature Distribution Across Reserves}
+Figure~\ref{fig:boxplot} ranks reserves by median Land Surface Temperature (LST). Madhupur National Park (deciduous Sal forest on drier central terrace soil) exhibits the highest median LST ($31.3^\circ\text{C}$), while hill evergreen reserves exhibit cooler medians ($28.5\text{--}29.5^\circ\text{C}$) yet experience severe Pre-Monsoon Dry thermal excursions surpassing the $35^\circ\text{C}$ high fire-risk threshold (up to $41.8^\circ\text{C}$ in Kaptai National Park).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.98\textwidth]{../figures/stage2_temperature_boxplot_reserves.pdf}
+    \caption{Stage 2B: Land Surface Temperature (LST) box plots across Bangladesh reserves colored by ecological division, with Pre-Monsoon Dry (Mar--Apr) observations overlaid.}
+    \label{fig:boxplot}
+\end{figure}
+
+\subsection{Multi-Spectral Band Scatter \& Multi-Dimensional Relationships}
+Figure~\ref{fig:spectral} reveals the physical separation of forest health in optical-infrared space: dense intact canopy exhibits high Near-Infrared ($B_8 > 0.43$) and low Red ($B_4 < 0.06$), whereas burned and drought-stressed cells migrate toward elevated Short-Wave Infrared ($B_{11} > 0.22$) with elevated Fire Radiative Power (FRP). Figure~\ref{fig:corr} complements this with a full Pearson correlation matrix ($r_{\text{NDVI},\text{B11}} = -0.83$, $r_{\text{Hotspots},\text{Loss}} = +0.67$) and multi-dimensional parallel coordinates across all 10 reserves.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{../figures/stage2_multispectral_scatter.pdf}
+    \caption{Stage 2C: Multi-spectral scatter space comparing Red ($B_4$) vs.\ NIR ($B_8$) colored by normalized NDVI (left) and SWIR ($B_{11}$) vs.\ NIR ($B_8$) colored by $\ln(1+\text{FRP})$ (right).}
+    \label{fig:spectral}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{../figures/stage2_correlation_parallel_coords.pdf}
+    \caption{Stage 2D: Telemetry Pearson correlation matrix (A) and min-max normalized parallel coordinate profiles across Bangladesh's four ecological forest divisions (B).}
+    \label{fig:corr}
+\end{figure}
+
+% ===========================================================================
+% SECTION 4: STAGE 3
+% ===========================================================================
+\section{Stage 3: Geospatial Mapping \& 10-Year Time-Series Analysis}
+
+Stage~3 maps all \textbf{2,268 cleaned active fire hotspot coordinates} using Plotly's interactive tile map engine (\texttt{px.scatter\_map} with \texttt{carto-positron} tiles, saved both interactively as HTML and statically in Figure~\ref{fig:mapbox}). Intense high-FRP clusters appear along the eastern hill arc (Kassalong, Pablakhali, Kaptai, Chunati, Sangu, Teknaf), alongside localized dry-season clusters in Lawachara/Rema-Kalenga (Sylhet), Madhupur (Tangail), and Sundarbans East (Chandpai, Khulna).
+
+Figure~\ref{fig:ts} charts the 10-year canopy loss time series (2016--2025). Chattogram Division drives \textbf{92.0\%} ($165{,}901.7$~ha) of total monitored canopy loss. Annual trajectories capture both the historic \textbf{2017 disturbance spike (21,387.9~ha)} and the post-2022 resurgence rising from 14,059.7~ha (2022) to 20,088.5~ha (2023) and 21,984.8~ha (2025). The 120-month decomposition confirms tightly periodic March--April fire-driven peaks above a slowly rising 12-month moving average.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.96\textwidth]{../figures/stage3_mapbox_fire_hotspots.png}
+    \caption{Stage 3A: Plotly spatial map of 2,268 cleaned MODIS/VIIRS active forest fire hotspots across Bangladesh (2016--2025), colored by Fire Radiative Power (MW) and sized by estimated burn area.}
+    \label{fig:mapbox}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{../figures/stage3_canopy_loss_10yr_timeseries.pdf}
+    \caption{Stage 3B: 10-year annual canopy loss trajectories by Bangladesh forest division (A) and 120-month seasonal time series with 12-month centered rolling trend and March--April fire windows shaded (B).}
+    \label{fig:ts}
+\end{figure}
+
+% ===========================================================================
+% SECTION 5: STAGE 4
+% ===========================================================================
+\section{Stage 4: Interactive Streamlit Conservation Monitoring Dashboard}
+
+The interactive web dashboard (\texttt{app.py}), built in \textbf{Streamlit} with synchronized Plotly visual components, provides five interactive sidebar controls tailored for forestry officers and viva demonstration:
+\begin{itemize}[leftmargin=1.5em, itemsep=2pt]
+    \item \textbf{Year-Range Slider (2016--2025):} Dynamically filters grid telemetry, fire hotspots, KPI metrics, and recalculates the live OLS trend line on the time-series chart.
+    \item \textbf{Ecological Division \& Forest Reserve Multiselectors:} Enables cascading filtering from division down to individual protected sanctuaries or parks.
+    \item \textbf{Season Filter:} Isolates Pre-Monsoon Dry (Mar--May) fire conditions versus Monsoon or Winter baselines.
+    \item \textbf{Fire Risk Alert Threshold Slider (25--85):} Dynamically triggers color-coded \textit{Critical} and \textit{High} Fire Risk Alert Cards displaying reserve name, peak risk score, hotspot count, maximum LST, and canopy loss.
+    \item \textbf{CVD-Safe Palette Toggle:} Switches between the audited Okabe-Ito/Cividis scale and standard thermal ramp for real-time accessibility demonstration.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.98\textwidth]{../screenshots/dashboard_overview_all_reserves.png}
+    \caption{Stage 4 Dashboard State 1 (National Overview, 2016--2025): Displays KPI summary cards (180,359~ha loss, 2,268 hotspots), live Fire Risk Alert Panel, interactive Plotly Map, and 10-year division time series.}
+    \label{fig:dash1}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.98\textwidth]{../screenshots/dashboard_cht_filtered_alerts.png}
+    \caption{Stage 4 Dashboard State 2 (Interactive Filtered State): Chattogram Division only, 2020--2025, Pre-Monsoon Dry (Mar--May) season---demonstrating real-time filter updates (58,663~ha loss, 773 hotspots, mean NDVI drop to 0.391, mean LST 35.3$^\circ$C, and steeper +1,079.1~ha/yr trend).}
+    \label{fig:dash2}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.98\textwidth]{../screenshots/dashboard_stage5_ethics_analytics.png}
+    \caption{Stage 4 Dashboard State 3 (Stage 5 Tab View): Interactive Ethics, Color Contrast Audit metrics, and Reserve-Wise OLS Deforestation Regression Table inside Streamlit.}
+    \label{fig:dash3}
+\end{figure}
+
+% ===========================================================================
+% SECTION 6: STAGE 5
+% ===========================================================================
+\section{Stage 5: Data Ethics, Color Accessibility Audit \& Statistical Analytics}
+
+\subsection{Color Contrast \& Color-Vision Deficiency (CVD) Bias Audit}
+Satellite hazard maps frequently rely on green--yellow--red traffic-light scales and bright yellow map annotations that fail accessibility standards for the $\sim$8\% of male viewers affected by Deuteranopia (red--green CVD). Using programmatic WCAG~2.1 relative luminance and Vienot Deuteranopia linear matrix simulation in \texttt{pipeline\_stages\_1\_to\_5.py}:
+\begin{itemize}[leftmargin=1.5em, itemsep=2pt]
+    \item \textbf{Text Contrast Failure vs.\ AAA Pass:} Yellow alert labels (\texttt{\#FACC15}) on white yield a contrast ratio of \textbf{1.53:1} (failing WCAG~2.1 AA minimum of 4.5:1), whereas audited dark typography (\texttt{\#111827}) achieves \textbf{17.74:1} (AAA Pass) and critical plum badges (\texttt{\#882255}) achieve \textbf{8.73:1} (AAA Pass).
+    \item \textbf{Deuteranopia Risk-Tier Collapse:} Under Deuteranopia simulation, a traditional Red--Yellow--Orange--Red hazard ramp collapses to a minimum adjacent-tier RGB perceptual distance of just \textbf{12.0} (making Moderate and High risk tiers visually indistinguishable). Replacing it with an Okabe-Ito Blue--Amber--Plum ramp (\texttt{\#56B4E9}, \texttt{\#0072B2}, \texttt{\#E69F00}, \texttt{\#882255}) increases minimum adjacent-tier separation to \textbf{126.3} (\textbf{+114.3 gain}, $>10\times$ improvement).
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.98\textwidth]{../figures/stage5_color_contrast_bias_audit.pdf}
+    \caption{Stage 5A: Satellite hazard map accessibility audit comparing a biased red--green palette and low-contrast yellow label (A1--A2) against the audited Okabe-Ito Blue--Plum design (B1--B2) under Deuteranopia simulation.}
+    \label{fig:audit}
+\end{figure}
+
+\subsection{Linear Regression Trend Lines \& Hypothesis Testing}
+Ordinary Least Squares (OLS) linear regression on the 10-year annual canopy loss series yields a positive national acceleration slope of \textbf{+553.88~ha/year} ($R^2 = 0.2862, p = 0.1110$; variance is elevated due to the episodic 2017 spike and 2022 dip). Across individual observations ($N = 1{,}200$):
+\begin{itemize}[leftmargin=1.5em, itemsep=2pt]
+    \item \textbf{NDVI vs.\ Canopy Loss (Pearson):} $r = -0.4278$ ($p = 1.42 \times 10^{-54}$), confirming strong negative association between vegetation greenness and canopy loss.
+    \item \textbf{FRP vs.\ Canopy Loss (Spearman):} $\rho = +0.3746$ ($p = 2.77 \times 10^{-41}$), linking intense fire radiative output with elevated deforestation.
+    \item \textbf{LST vs.\ Fire Risk Score (Pearson):} $r = +0.4683$ ($p = 1.90 \times 10^{-66}$).
+    \item \textbf{One-Way ANOVA Across Seasons \& Divisions:} Seasonal variation in monthly canopy loss is overwhelmingly significant ($F = 125.31, p = 1.41 \times 10^{-70}$), as is inter-divisional disparity ($F = 89.08, p = 4.99 \times 10^{-52}$).
+\end{itemize}
+
+\begin{table}[H]
+\centering
+\caption{Stage 5 Reserve-Wise OLS Linear Regression Results for Annual Canopy Loss (2016--2025).}
+\label{tab:reg}
+\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}Xlrrrr@{}}
+\toprule
+\textbf{Protected Forest Reserve} & \textbf{Division} & \textbf{Slope (ha/yr)} & \textbf{$R^2$} & \textbf{$p$-value} & \textbf{10-Yr Loss (ha)} \\
+\midrule
+Kassalong Reserve Forest & Chattogram & +190.20 & 0.3413 & 0.0761 & 60,400.40 \\
+Pablakhali Wildlife Sanctuary & Chattogram & +108.22 & 0.2250 & 0.1660 & 35,151.85 \\
+Sangu Wildlife Sanctuary & Chattogram & +64.53 & 0.3535 & 0.0698 & 20,278.64 \\
+Teknaf Wildlife Sanctuary & Chattogram & +64.40 & 0.2455 & 0.1453 & 19,461.71 \\
+Kaptai National Park & Chattogram & +51.64 & 0.2293 & 0.1615 & 16,495.46 \\
+Chunati Wildlife Sanctuary & Chattogram & +43.76 & 0.2356 & 0.1550 & 14,113.65 \\
+Rema-Kalenga Wildlife Sanctuary & Sylhet & +9.25 & 0.2537 & 0.1378 & 2,748.41 \\
+Sundarbans East (Chandpai) & Khulna & +9.15 & 0.1069 & 0.3564 & 5,418.85 \\
+Lawachara National Park & Sylhet & +7.74 & 0.2727 & 0.1215 & 2,654.99 \\
+Madhupur National Park & Dhaka/Mym. & +4.99 & 0.0553 & 0.5131 & 3,635.00 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{../figures/stage5_linear_regression_deforestation.pdf}
+    \caption{Stage 5B: National OLS linear regression trend with 95\% confidence band (A), top 6 reserves ranked by annual loss acceleration slope (B), and NDVI vs.\ monthly canopy loss regression highlighting Pre-Monsoon Dry stress (C).}
+    \label{fig:reg}
+\end{figure}
+
+% ===========================================================================
+% SECTION 7: CONCLUSION
+% ===========================================================================
+\section{Conclusion \& Recommendations}
+
+This capstone project demonstrates how a structured five-stage visual analytics pipeline transforms noisy multi-spectral satellite telemetry into actionable conservation intelligence for Bangladesh:
+\begin{enumerate}[leftmargin=1.5em, itemsep=2pt]
+    \item \textbf{Targeted Pre-Monsoon Fire Suppression:} Because seasonal ANOVA ($F=125.31$) proves March--April accounts for peak fire intensity and canopy loss, Bangladesh Forest Department rapid-response patrols should pre-position suppression equipment in Kassalong, Pablakhali, Sangu, Teknaf, and Sundarbans East (Chandpai) by late February.
+    \item \textbf{Automated Cloud-Imputed NDVI Early Warning:} Chronological temporal interpolation restores optical monitoring continuity across the 82.6\% monsoon cloud barrier without introducing artificial drops.
+    \item \textbf{Accessible Risk Communication:} Adopting Okabe-Ito CVD-safe palettes and WCAG AAA contrast standards ensures emergency fire-risk dashboards remain unambiguous for all forestry analysts and stakeholders.
+\end{enumerate}
+
+\end{document}

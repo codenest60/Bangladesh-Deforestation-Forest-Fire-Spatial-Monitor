@@ -1,0 +1,9 @@
+Metric,Before_Cleaning,After_Cleaning,Action_Taken
+Grid Telemetry Raw Records,1228,1200,Removed 28 duplicate swath rows
+Inconsistent Reserve Strings,36,0,Canonicalized reserve names via reserve_id map
+Cloud-Masked Grid Cells (NaN),193,0,Linear temporal interpolation + reserve-month fallback
+Total Missing Optical/LST Fields,934,0,100% spatio-temporal grid completeness restored
+NDVI Sensor Glitch Outliers,18,0,Masked out-of-range (<0 or >10000) & re-interpolated
+LST Thermal Spike Outliers,14,0,Masked <5 C or >60 C spikes & re-interpolated
+Fire Hotspot Raw Records,2300,2268,Dropped 20 duplicates & 12 off-BD GPS errors
+Missing Hotspot Confidence (%),45,0,Imputed using satellite-specific median confidence
